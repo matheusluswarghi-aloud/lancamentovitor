@@ -306,10 +306,10 @@ const PESSOAS = ["Matheus","Vitor","Caitto","Comercial"];
 const EDITORES = ["Matheus","Vitor","Caitto"];
 const FASES = [
   {k:"s1", n:"Semana 1", sub:"Decisões e base", ini:"2026-12-01", fim:"2026-12-06"},
-  {k:"s2", n:"Semana 2", sub:"Roteiros e gravação", ini:"2026-12-07", fim:"2026-12-13"},
+  {k:"s2", n:"Semana 2", sub:"Decisões, roteiros e gravação", ini:"2026-12-07", fim:"2026-12-13"},
   {k:"s3", n:"Semana 3", sub:"Construção", ini:"2026-12-14", fim:"2026-12-20"},
-  {k:"s4", n:"Semana 4", sub:"Testes e largada", ini:"2026-12-21", fim:"2026-12-27"},
-  {k:"captacao", n:"Captação", sub:"Venda dos ingressos", ini:"2026-12-28", fim:"2027-01-24", prop:true},
+  {k:"s4", n:"Semana 4", sub:"Testes finais", ini:"2026-12-21", fim:"2026-12-25"},
+  {k:"captacao", n:"Captação", sub:"Venda dos ingressos", ini:"2026-12-26", fim:"2027-01-24", prop:true},
   {k:"evento", n:"Semana do evento", sub:"Aulas, diagnóstico, live", ini:"2027-01-25", fim:"2027-01-30"},
   {k:"carrinho", n:"Carrinho", sub:"Clube aberto", ini:"2027-01-30", fim:"2027-02-05", prop:true},
 ];
@@ -420,8 +420,8 @@ function desenharTracado() {
   mk("text", { x: (x(EVENTO) + W - PAD) / 2, y: 140, "text-anchor": "middle", class: "tr-fase" + (faseAtual && faseAtual.k === "carrinho" ? " agora" : "") }, "Carrinho");
 
   // marcos
-  const marcos = [["2026-12-01","01/12 início",false],["2026-12-24","24/12 tudo pronto",false],["2026-12-28","28/12 captação",true],["2027-01-30","30/01 EVENTO",false],["2027-02-05","05/02 fecha",true]];
-  const ANC = { "2026-12-01": ["start", 0], "2026-12-24": ["end", -4], "2026-12-28": ["start", 4], "2027-01-30": ["end", -8], "2027-02-05": ["end", 0] };
+  const marcos = [["2026-12-01","01/12 início",false],["2026-12-24","24/12 tudo pronto",false],["2026-12-26","26/12 captação",true],["2027-01-30","30/01 EVENTO",false],["2027-02-05","05/02 fecha",true]];
+  const ANC = { "2026-12-01": ["start", 0], "2026-12-24": ["end", -4], "2026-12-26": ["start", 4], "2027-01-30": ["end", -8], "2027-02-05": ["end", 0] };
   marcos.forEach(([iso, t, prop]) => {
     const [anchor, dx] = ANC[iso];
     mk("text", { x: (iso === "2027-02-05" ? W - PAD : x(iso)) + dx, y: 24, "text-anchor": anchor, class: "tr-marco" + (prop ? " prop" : ""), "font-weight": iso === "2027-01-30" ? 700 : 500, fill: iso === "2027-01-30" ? "var(--accent)" : null }, t);
